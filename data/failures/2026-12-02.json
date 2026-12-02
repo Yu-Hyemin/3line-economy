@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "failed_articles": [
+    {
+      "title": "[진주혁신도시가 완성하는 살고 싶은 도시의 조건]7. 더 치치센터",
+      "url": "https://v.daum.net/v/20261202205634698",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    }
+  ]
+}
