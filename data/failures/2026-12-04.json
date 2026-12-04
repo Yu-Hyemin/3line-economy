@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-04",
+  "failed_articles": [
+    {
+      "title": "[남포·신포·마양도·청진·나선 3년 시계열 분석이코노미조선-나라스페이스 공동 기획] [위성으로 본 세상] 위성에 잡힌 北 해군의 '기지 없는 구축함'",
+      "url": "https://v.daum.net/v/20261204162430816",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    }
+  ]
+}
