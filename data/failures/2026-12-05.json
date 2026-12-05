@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "failed_articles": [
+    {
+      "title": "[Interview] 선플재단 이사장상 받은 강달달·김주댕·사내뷰공업 | “버튼 누르기 전 ‘잠시만요’”… 유튜버 3人이 본 AI 시대 소통 원칙",
+      "url": "https://v.daum.net/v/20261205101924653",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[Interview] 야마모토 쓰토무 MIGA 총재 | “전문성·자본 겸비한 韓 기업과 개도국 투자 확대 기대”",
+      "url": "https://v.daum.net/v/20261205101921651",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[Interview] 법무법인 광장 공정거래그룹 정환·오규성·선정호 변호사 | “담합 신고해도 면책 불확실… 누가 리니언시 나서겠나”",
+      "url": "https://v.daum.net/v/20261205101918650",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[특별기고] 한재혁 전 주중 한국문화원 원장 | 문화 안보 강화한 中 콘텐츠 환경… ‘韓流’ 확산 조건도 바뀌었다",
+      "url": "https://v.daum.net/v/20261205101908646",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    }
+  ]
+}
