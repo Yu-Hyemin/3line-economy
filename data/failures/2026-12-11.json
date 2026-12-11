@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "failed_articles": [
+    {
+      "title": "상장사 배당 방식 다변화…감액배당·차등배당·현물배당 확대",
+      "url": "https://v.daum.net/v/20261211172650261",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    }
+  ]
+}
