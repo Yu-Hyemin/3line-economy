@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-13",
+  "failed_articles": [
+    {
+      "title": "[회색 산단 다시 쓰기…머무는 일터를 묻다]1. 구미·완주 문화선도산단",
+      "url": "https://v.daum.net/v/20261213182641922",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    }
+  ]
+}
