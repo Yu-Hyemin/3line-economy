@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-18",
+  "failed_articles": [
+    {
+      "title": "[Interview] ‘해저 전쟁’ 펴낸 엘리자베스 브로 애틀랜틱카운슬 선임연구원 | “해저케이블 대체 수단 없어… 진짜 위기는 수리 마비와 인력난”",
+      "url": "https://v.daum.net/v/20261218102131813",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[Interview] 린지 휘트필드 코펜하겐비즈니스스쿨 기업·개발학 교수 | “韓 배터리, 中 LFP 따라잡기보다 차세대 기술로 도약해야”",
+      "url": "https://v.daum.net/v/20261218102128812",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[정원석의 매크로리뷰 <49> 메모리 슈퍼사이클의 균열] AI 수익성 따지는 월가 vs 반도체 호황에 도취된 韓 정부",
+      "url": "https://v.daum.net/v/20261218102122799",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[재계 이슈] 랜섬웨어 추정 공격에 6개국 15개 공장 가동 중단 | LG엔솔 ‘셧다운’에 재계 해킹 공포… 제조업 보안 경고등",
+      "url": "https://v.daum.net/v/20261218102113795",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    },
+    {
+      "title": "[엄여진의 마켓잠망경 <78>] 금리는 오르는데 성장은 쏠렸다… 어디에 투자할까",
+      "url": "https://v.daum.net/v/20261218102110794",
+      "stage": "article_body",
+      "reason_code": "ARTICLE_BODY_FAILED",
+      "reason": "기사 본문 수집 실패"
+    }
+  ]
+}
