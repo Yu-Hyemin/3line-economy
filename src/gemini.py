@@ -40,7 +40,6 @@ def analyze_article(
     gemini_url = (
         "https://generativelanguage.googleapis.com/v1beta/"
         "models/gemini-3.5-flash-lite:generateContent"
-        f"?key={GEMINI_API_KEY}"
     )
 
     candidate_text = (
@@ -180,8 +179,8 @@ def analyze_article(
             response = requests.post(
                 gemini_url,
                 headers={
-                    "Content-Type":
-                    "application/json"
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": GEMINI_API_KEY
                 },
                 json=payload,
                 timeout=60
