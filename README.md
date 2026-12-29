@@ -33,17 +33,8 @@
 
 ## 데이터 처리 흐름
 
-```mermaid
-flowchart LR
-    A[경제 뉴스 수집] --> B[기사 본문 파싱]
-    B --> C[경제용어 매칭]
-    C --> D[Gemini API 분석]
-    D --> E[JSON 저장]
-    E --> F[웹페이지 제공]
-    G[GitHub Actions] -. 정기 실행 .-> A
-    B -. 실패 기록 .-> H[오류 로그]
-    D -. 실패 기록 .-> H
-```
+경제 뉴스 수집 → 기사 본문 파싱 → 경제용어 매칭 → Gemini API 분석 → JSON 저장 → 웹페이지 제공
+(GitHub Actions가 정기 실행, 수집·분석 실패 시 오류 로그 기록)
 
 ## 기술 스택
 
