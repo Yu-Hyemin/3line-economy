@@ -1,3 +1,4 @@
+
 import os
 import json
 import time
@@ -163,7 +164,6 @@ def analyze_article(
 
     response = None
 
-
     for attempt in range(
         1,
         max_retries + 1
@@ -183,7 +183,8 @@ def analyze_article(
                     "x-goog-api-key": GEMINI_API_KEY
                 },
                 json=payload,
-                timeout=60
+                timeout=60,
+                allow_redirects=False
             )
 
             print(
@@ -197,7 +198,6 @@ def analyze_article(
 
             if response.status_code == 200:
                 break
-
 
             # -----------------------------------------
             # 429 / 503
@@ -226,13 +226,15 @@ def analyze_article(
 
                     continue
 
-
             # -----------------------------------------
-            # 기타 HTTP 오류
+            # 기타 HTTP 오류 및 재시도 최종 실패
+            # 민감정보 보호를 위해 상태 코드만 전달
             # -----------------------------------------
 
-            response.raise_for_status()
-
+            raise RuntimeError(
+                f"Gemini HTTP 오류: "
+                f"{response.status_code}"
+            )
 
         except (
             requests.exceptions.ConnectionError,
@@ -251,8 +253,8 @@ def analyze_article(
                 )
 
                 print(
-                    "오류 내용:",
-                    error
+                    "오류 유형:",
+                    type(error).__name__
                 )
 
                 time.sleep(
@@ -261,7 +263,21 @@ def analyze_article(
 
                 continue
 
-            raise
+            raise RuntimeError(
+                f"Gemini 연결 최종 실패: "
+                f"{type(error).__name__}"
+            ) from None
+
+        # ---------------------------------------------
+        # 기타 요청 오류
+        # ---------------------------------------------
+
+        except requests.exceptions.RequestException as error:
+
+            raise RuntimeError(
+                f"Gemini 요청 실패: "
+                f"{type(error).__name__}"
+            ) from None
 
 
     # =================================================
@@ -282,10 +298,19 @@ def analyze_article(
     # 5. Gemini 응답 파싱
     # =================================================
 
-    result = response.json()
+    try:
+
+        result = response.json()
+
+    except ValueError:
+
+        raise RuntimeError(
+            "Gemini API 응답 JSON 변환에 실패했습니다."
+        ) from None
 
     if (
-        "candidates" not in result
+        not isinstance(result, dict)
+        or "candidates" not in result
         or not result["candidates"]
     ):
 
@@ -293,15 +318,26 @@ def analyze_article(
             "Gemini 응답에 candidates가 없습니다."
         )
 
+    try:
 
-    raw_text = (
-        result["candidates"][0]
-        ["content"]
-        ["parts"][0]
-        ["text"]
-        .strip()
-    )
+        raw_text = (
+            result["candidates"][0]
+            ["content"]
+            ["parts"][0]
+            ["text"]
+            .strip()
+        )
 
+    except (
+        KeyError,
+        IndexError,
+        TypeError,
+        AttributeError
+    ):
+
+        raise RuntimeError(
+            "Gemini 응답 구조가 올바르지 않습니다."
+        ) from None
 
     try:
 
@@ -311,16 +347,16 @@ def analyze_article(
 
     except json.JSONDecodeError:
 
-        print(
-            "Gemini 원본 응답:"
-        )
-
-        print(
-            raw_text
-        )
+        # 민감정보 보호를 위해 원본 응답은 출력하지 않음
 
         raise RuntimeError(
             "Gemini JSON 응답 파싱에 실패했습니다."
+        ) from None
+
+    if not isinstance(parsed, dict):
+
+        raise RuntimeError(
+            "Gemini JSON 응답 형식이 올바르지 않습니다."
         )
 
 
@@ -349,7 +385,6 @@ def analyze_article(
         []
     )
 
-
     if not isinstance(
         keywords,
         list
@@ -375,11 +410,9 @@ def analyze_article(
                 keyword
             )
 
-
     valid_keywords = (
         valid_keywords[:3]
     )
-
 
     return {
         "what_happened":
